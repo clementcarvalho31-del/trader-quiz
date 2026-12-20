@@ -1,0 +1,111 @@
+// Multi-timeframe, entrées & confluences. La première réponse de « a » est la bonne.
+export default [
+  {
+    id: 'en01', l: 1,
+    q: 'Qu\'est-ce que l\'analyse top-down ?',
+    a: ['Partir des grandes unités de temps pour le biais, puis descendre pour l\'entrée', 'Commencer par la minute, puis remonter', 'Ne regarder qu\'une seule unité de temps', 'N\'analyser que les fondamentaux'],
+    x: 'L\'hebdomadaire et le journalier disent dans quel sens travailler et où sont les zones importantes ; le H4 et le H1 servent à choisir le moment et à placer un stop plus serré.',
+  },
+  {
+    id: 'en02', l: 1,
+    q: 'Quelle combinaison d\'unités de temps est la plus courante en swing trading ?',
+    a: ['Hebdomadaire et journalier pour le contexte, H4 et H1 pour l\'entrée', 'M1 et M5', 'Le mensuel uniquement', 'Le tick et la minute'],
+    x: 'Le swing vise des mouvements de plusieurs jours : les bougies journalières et H4 filtrent le bruit intraday, tandis que H1 aide à affiner l\'entrée sans tomber dans le scalping.',
+  },
+  {
+    id: 'en03', l: 1,
+    q: 'Sur quel retracement de Fibonacci le prix a-t-il rebondi (point A) ?',
+    chart: {
+      sym: 'EUR/USD', tf: 'H4', seed: 81,
+      seq: [50, [30, 4], [70, 6, 0.3], [45.3, 5], [62, 4]],
+      fib: { a: 1, b: 2, lv: [0.382, 0.5, 0.618, 0.786] },
+      marks: [{ p: 3, t: 'A' }],
+    },
+    a: ['61,8 %', '38,2 %', '50 %', '78,6 %'],
+    x: 'Le retracement se trace du creux de départ (30) au sommet de la jambe (70). Le niveau 61,8 % tombe à 70 − 0,618 × 40 ≈ 45,3 : c\'est là que le prix a rebondi. Le 61,8 % (nombre d\'or) est le niveau de Fibonacci le plus suivi, surtout s\'il coïncide avec une zone.',
+  },
+  {
+    id: 'en04', l: 2,
+    q: 'Comment trace-t-on un retracement de Fibonacci dans une tendance haussière ?',
+    a: ['Du creux de départ de la jambe jusqu\'à son sommet', 'Du sommet jusqu\'au creux suivant', 'Entre deux sommets successifs', 'Entre l\'ouverture et la clôture du jour'],
+    x: 'On mesure la jambe d\'impulsion qu\'on veut voir se corriger : du creux qui l\'a lancée jusqu\'au sommet qu\'elle a atteint. Les niveaux indiquent alors jusqu\'où le repli pourrait aller avant la reprise.',
+  },
+  {
+    id: 'en05', l: 1,
+    q: 'Qu\'appelle-t-on une confluence ?',
+    a: ['Plusieurs raisons indépendantes de trader au même endroit (zone, structure, Fibonacci, fondamental)', 'Deux indicateurs qui disent la même chose', 'Un croisement de moyennes mobiles', 'Le chevauchement des sessions de Londres et New York'],
+    x: 'Une zone de demande journalière + un creux plus haut + le 61,8 % + un biais fondamental haussier : chaque élément seul est fragile, leur réunion fait un setup de qualité. Attention : trois indicateurs calculés sur le même prix ne sont pas des raisons indépendantes.',
+  },
+  {
+    id: 'en06', l: 2,
+    q: 'Ordre limite posé sur la zone ou entrée sur confirmation : quel est le compromis ?',
+    a: ['La limite offre un meilleur prix sans confirmation ; la confirmation améliore la probabilité mais dégrade le prix et le ratio', 'Il n\'y a aucune différence', 'L\'ordre limite est interdit en swing', 'La confirmation garantit le gain'],
+    x: 'L\'ordre limite est exécuté même si la zone cède : plus de pertes, mais un excellent ratio quand ça marche. Attendre une confirmation (CHoCH, englobante) filtre une partie des échecs, au prix d\'une entrée plus haute et de trades manqués. Les deux se défendent, à condition d\'être mesurés dans son journal.',
+  },
+  {
+    id: 'en07', l: 2,
+    q: 'En H1, le prix est entré dans une zone de demande journalière. Quel signal confirme une entrée acheteuse ?',
+    chart: {
+      sym: 'AUD/USD', tf: 'H1', base: 0.64, step: 0.0005, seed: 87,
+      seq: [70, [55, 4], [62, 3], [47, 4], [55, 3], [50, 3], [66, 4]],
+      zones: [{ y1: 44, y2: 49.5, k: 'd', t: 'Demande D1' }],
+      levels: [{ y: 62, t: 'Dernier sommet plus bas', k: 'n', p0: 2 }],
+    },
+    a: ['La clôture au-dessus du dernier sommet plus bas (CHoCH haussier en H1)', 'Le simple contact avec la zone', 'Une bougie rouge dans la zone', 'Un nouveau creux sous la zone'],
+    x: 'Dans la zone, la structure H1 était encore baissière. La cassure du dernier sommet plus bas montre que les acheteurs reprennent la main là où le journalier l\'annonçait. Entrée possible sur le repli qui suit, stop sous le creux de la zone.',
+  },
+  {
+    id: 'en08', l: 1,
+    q: 'Quel est le principal avantage du swing trading par rapport au scalping ?',
+    a: ['Moins de temps d\'écran et des frais moins lourds par rapport aux objectifs', 'Aucun risque le week-end', 'Des stops toujours plus petits', 'Un taux de réussite garanti'],
+    x: 'Spread et commissions pèsent peu face à des objectifs de 100 à 300 pips, et l\'analyse se fait sur des bougies H4 et journalières. En contrepartie : swaps, gaps du week-end et risque d\'annonces pendant la détention.',
+  },
+  {
+    id: 'en09', l: 2,
+    q: 'À quoi sert souvent la moyenne mobile à 200 jours ?',
+    a: ['À filtrer la tendance de fond : au-dessus, biais plutôt haussier ; en dessous, plutôt baissier', 'À calculer la taille de position', 'À prévoir les annonces économiques', 'À mesurer le spread'],
+    x: 'Très suivie par les gérants, elle sert de repère de long terme et parfois de support ou de résistance dynamique. Le croisement de la 50 au-dessus de la 200 est appelé « golden cross », l\'inverse « death cross ».',
+  },
+  {
+    id: 'en10', l: 3,
+    q: 'Dans la méthode « Triple Screen » d\'Alexander Elder, quel rapport sépare les unités de temps des trois écrans ?',
+    a: ['Un facteur d\'environ 5', 'Un facteur de 2', 'Un facteur de 60', 'Aucun : la même unité est utilisée trois fois'],
+    x: 'Exemple : hebdomadaire pour la tendance, journalier pour le repli, puis une unité plus courte pour l\'exécution. L\'écart d\'environ 5 donne des vues réellement différentes sans perdre le lien entre elles.',
+  },
+  {
+    id: 'en11', l: 2,
+    q: 'Ton analyse macro est haussière sur le dollar canadien (BoC restrictive, pétrole en hausse), mais USD/CAD est en forte tendance haussière. Que fait un trader discipliné ?',
+    a: ['Il attend que le graphique confirme le scénario (cassure de structure baissière) avant de vendre', 'Il vend tout de suite contre la tendance', 'Il oublie définitivement le fondamental', 'Il achète en doublant son risque'],
+    x: 'Le fondamental dit où le marché devrait aller ; le prix dit où il va maintenant. Vendre en pleine tendance sur une conviction macro, c\'est « attraper un couteau qui tombe ». On attend que la structure tourne (CHoCH, puis BOS baissier) pour aligner les deux.',
+  },
+  {
+    id: 'en12', l: 3,
+    q: 'Pourquoi combiner fondamental et price action en swing trading ?',
+    a: ['Le fondamental donne la direction probable, le price action le timing et le niveau d\'invalidation', 'Le fondamental donne le point d\'entrée exact', 'Le price action devient inutile si l\'on connaît les fondamentaux', 'Ils se contredisent toujours'],
+    x: 'Un biais macro clair (écart de taux, banques centrales divergentes) dit quelles paires trader et dans quel sens. Les zones et la structure disent où entrer et où l\'idée est fausse. L\'un sans l\'autre laisse soit sans direction, soit sans timing.',
+  },
+  {
+    id: 'en13', l: 2,
+    q: 'La ligne de tendance haussière a été cassée. Que représente le point A ?',
+    chart: {
+      sym: 'USD/JPY', tf: 'H4', base: 145, step: 0.1, dp: 2, seed: 92,
+      seq: [30, [48, 4], [40, 3], [58, 4], [46, 3], [64, 4], [47, 5], [56, 3], [42, 4]],
+      lines: [{ a: 2, b: 4 }],
+      marks: [{ p: 7, t: 'A' }],
+    },
+    a: ['Un retest de la ligne cassée par en dessous, souvent une opportunité de vente', 'Le départ d\'une nouvelle tendance haussière', 'Un double creux', 'Un order block haussier'],
+    x: 'Une fois cassée, la ligne de tendance change de rôle, comme un support horizontal. Le retour du prix sous la ligne, sans réussir à repasser au-dessus, confirme le changement de contrôle ; l\'objectif suivant est souvent le dernier creux.',
+  },
+  {
+    id: 'en14', l: 1,
+    q: 'En swing trading, il faut prendre position chaque fois que le prix touche une de ses zones.',
+    vf: false,
+    x: 'Faux. Une zone n\'est qu\'un endroit où regarder : il faut aussi le bon contexte (tendance de fond, biais macro, absence d\'annonce majeure imminente) et, selon sa méthode, une confirmation. La sélectivité fait une bonne partie de la performance.',
+  },
+  {
+    id: 'en15', l: 3,
+    q: 'Quels niveaux de Fibonacci sont souvent utilisés comme objectifs de prix ?',
+    a: ['Les extensions de 127,2 % et 161,8 %', 'Le retracement de 23,6 %', 'Le retracement de 50 %', 'Le niveau 0 %'],
+    x: 'Projetées depuis la jambe corrigée, les extensions donnent des objectifs au-delà du dernier extrême. On les croise avec les zones de l\'unité supérieure pour garder des objectifs réalistes.',
+  },
+];

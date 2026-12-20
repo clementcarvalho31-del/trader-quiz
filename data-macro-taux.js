@@ -1,0 +1,105 @@
+// Taux & obligations. La première réponse de « a » est la bonne.
+export default [
+  {
+    id: 'tx01', l: 1,
+    q: 'Quand le rendement d\'une obligation monte, son prix…',
+    a: ['Baisse', 'Monte', 'Ne change pas', 'Double'],
+    x: 'Le coupon d\'une obligation existante est fixe. Si les nouveaux titres rapportent plus, l\'ancienne doit valoir moins cher pour offrir le même rendement. Prix et rendement évoluent toujours en sens inverse.',
+  },
+  {
+    id: 'tx02', l: 1,
+    q: 'Combien vaut 1 point de base ?',
+    a: ['0,01 %', '0,1 %', '1 %', '0,001 %'],
+    x: 'Un point de base (pb) = un centième de point de pourcentage. Une hausse de taux de 0,25 % = 25 pb ; un taux à 10 ans qui passe de 4,10 % à 4,25 % prend 15 pb.',
+  },
+  {
+    id: 'tx03', l: 2,
+    q: 'Quelle échéance reflète le mieux les anticipations de politique monétaire à court terme ?',
+    a: ['Le taux à 2 ans', 'Le taux à 30 ans', 'Le taux à 10 ans', 'Le taux des obligations indexées sur l\'inflation'],
+    x: 'Le 2 ans est très lié au chemin attendu du taux directeur sur les deux prochaines années. Le 10 ans intègre davantage la croissance, l\'inflation de long terme et la prime de terme. Pour les devises, l\'écart de taux à 2 ans est souvent le plus parlant.',
+  },
+  {
+    id: 'tx04', l: 2,
+    q: 'La courbe américaine est inversée (2 ans au-dessus du 10 ans). Que signale-t-elle historiquement ?',
+    a: ['Un risque accru de récession, avec un délai variable', 'Une accélération de la croissance', 'Une hausse imminente de l\'inflation', 'Rien : elle n\'a jamais précédé de récession'],
+    x: 'L\'inversion a précédé la plupart des récessions américaines depuis les années 1960, souvent de 6 à 24 mois. Le marché anticipe alors des baisses de taux futures. La longue inversion de 2022-2024 rappelle que le délai varie et que le signal n\'est pas infaillible.',
+  },
+  {
+    id: 'tx05', l: 2,
+    q: 'Qu\'est-ce qu\'une pentification « bull » (bull steepening) ?',
+    a: ['Les taux courts baissent plus vite que les taux longs', 'Les taux longs montent plus vite que les taux courts', 'Les taux courts montent plus vite que les taux longs', 'Tous les taux montent du même montant'],
+    x: '« Bull » = les prix des obligations montent, donc les taux baissent ; « steepening » = l\'écart long-court s\'élargit. C\'est typique d\'un marché qui anticipe des baisses de taux de la banque centrale.',
+  },
+  {
+    id: 'tx06', l: 3,
+    q: 'Un aplatissement « bear » (bear flattening) correspond à…',
+    a: ['Des taux courts qui montent plus vite que les taux longs', 'Des taux longs qui baissent plus vite que les taux courts', 'Des taux courts qui baissent plus vite que les taux longs', 'Une courbe qui ne bouge pas'],
+    x: '« Bear » = les taux montent, « flattening » = l\'écart se réduit. C\'est typique d\'un cycle de hausses de taux : le 2 ans suit la banque centrale pendant que le 10 ans anticipe un ralentissement.',
+  },
+  {
+    id: 'tx07', l: 2,
+    q: 'Le taux réel américain à 10 ans grimpe fortement. Quel actif en souffre typiquement ?',
+    a: ['L\'or', 'Le dollar américain', 'Le rendement nominal à 10 ans', 'Les fonds monétaires'],
+    x: 'L\'or ne verse aucun intérêt : quand le rendement réel des obligations monte, détenir de l\'or coûte plus cher en manque à gagner. La corrélation inverse or / taux réels est forte sur longue période, même si les achats des banques centrales l\'ont affaiblie depuis 2022.',
+  },
+  {
+    id: 'tx08', l: 2,
+    q: 'Comment obtient-on le point mort d\'inflation à 10 ans (breakeven) américain ?',
+    a: ['Rendement du Treasury 10 ans − rendement du TIPS 10 ans', 'CPI − PCE', 'Taux directeur − inflation', 'Taux 10 ans − taux 2 ans'],
+    x: 'Le TIPS est indexé sur l\'inflation : son rendement est un taux réel. L\'écart avec l\'obligation classique de même échéance donne l\'inflation moyenne anticipée par le marché. Taux nominal ≈ taux réel + point mort.',
+  },
+  {
+    id: 'tx09', l: 2,
+    q: 'L\'écart de taux à 2 ans entre les États-Unis et l\'Allemagne se creuse en faveur des États-Unis. Effet typique sur EUR/USD ?',
+    a: ['EUR/USD baisse', 'EUR/USD monte', 'Aucun effet', 'Plus de volatilité, sans direction'],
+    x: 'Le dollar offre un rendement relatif plus élevé : les capitaux vont vers le dollar, EUR/USD baisse. Le différentiel de taux à 2 ans est l\'un des meilleurs repères fondamentaux pour les paires majeures.',
+  },
+  {
+    id: 'tx10', l: 3,
+    q: 'USD/JPY est historiquement très corrélé à…',
+    a: ['L\'écart de rendement entre obligations américaines et japonaises', 'Le prix du pétrole uniquement', 'L\'indice CAC 40', 'Le prix du cuivre'],
+    x: 'Avec des taux japonais longtemps proches de zéro, les variations des taux américains (et de l\'écart US-Japon) ont dominé USD/JPY. Quand cet écart se resserre, comme lors des hausses de la BoJ en 2024, le yen se renforce souvent brutalement.',
+  },
+  {
+    id: 'tx11', l: 2,
+    q: 'Un contrat à terme sur fed funds cote 95,50. Quel taux moyen le marché anticipe-t-il pour ce mois ?',
+    a: ['4,50 %', '5,50 %', '95,50 %', '0,45 %'],
+    x: 'Prix = 100 − taux moyen attendu, soit 100 − 95,50 = 4,50 %. En comparant ces prix au taux actuel, on obtient les probabilités de hausse ou de baisse à chaque réunion (méthode de l\'outil FedWatch).',
+  },
+  {
+    id: 'tx12', l: 1,
+    q: 'Une obligation à 30 ans est plus sensible aux variations de taux qu\'une obligation à 2 ans.',
+    vf: true,
+    x: 'Vrai. Plus l\'échéance est longue, plus la duration est élevée : une hausse de 1 point des taux fait perdre environ 2 % à une obligation à 2 ans, mais souvent plus de 15 % à une obligation à 30 ans.',
+  },
+  {
+    id: 'tx13', l: 2,
+    q: 'Les rendements montent fortement après une inflation plus élevée que prévu. Réaction habituelle de la devise ?',
+    a: ['Elle monte : le marché anticipe une banque centrale plus restrictive', 'Elle baisse dans tous les cas', 'Elle ne réagit qu\'au taux à 30 ans', 'Elle reste stable par définition'],
+    x: 'Plus d\'inflation = taux plus hauts attendus = devise plus rémunératrice. Exception à connaître : quand les taux montent par crainte budgétaire ou de crédibilité (Royaume-Uni, septembre 2022), la devise peut chuter en même temps que les obligations.',
+  },
+  {
+    id: 'tx14', l: 3,
+    q: 'En septembre 2022, le « mini-budget » britannique a provoqué…',
+    a: ['Une envolée des taux des gilts, une chute de la livre et une intervention de la BoE sur le marché obligataire', 'Une baisse des taux et une hausse de la livre', 'La sortie du Royaume-Uni de l\'UE', 'L\'arrimage de la livre à l\'euro'],
+    x: 'Des baisses d\'impôts non financées ont fait fuir les investisseurs : les gilts ont plongé, la livre a touché un plus bas historique vers 1,035 $ et des fonds de pension (stratégies LDI) ont été pris dans des appels de marge. La BoE a dû acheter des gilts longs pour stopper la spirale.',
+  },
+  {
+    id: 'tx15', l: 2,
+    q: 'L\'écart de rendement entre obligations d\'entreprises à haut rendement et obligations d\'État s\'élargit brusquement. Que signale-t-il ?',
+    a: ['Une hausse de l\'aversion au risque : les investisseurs exigent plus pour prêter aux entreprises fragiles', 'Une baisse de l\'inflation anticipée', 'Une hausse imminente des bénéfices', 'Une amélioration du climat des affaires'],
+    x: 'Les spreads de crédit sont un baromètre de stress. Leur élargissement accompagne en général le risk-off : actions en baisse, valeurs refuges recherchées, devises cycliques sous pression.',
+  },
+  {
+    id: 'tx16', l: 2,
+    q: 'Pourquoi les taux longs peuvent-ils monter alors que la banque centrale baisse ses taux ?',
+    a: ['Hausse des anticipations d\'inflation, de la prime de terme ou des craintes budgétaires', 'C\'est impossible', 'Parce que la banque centrale fixe directement les taux longs', 'À cause de la saisonnalité'],
+    x: 'La banque centrale contrôle le court terme ; le long terme dépend du marché. Entre septembre et décembre 2024, la Fed a baissé ses taux de 1 point pendant que le 10 ans américain remontait d\'environ autant.',
+  },
+  {
+    id: 'tx17', l: 3,
+    q: 'Qu\'est-ce que la prime de terme (term premium) ?',
+    a: ['Le supplément de rendement exigé pour détenir une obligation longue plutôt que de renouveler des placements courts', 'La commission versée au courtier', 'L\'écart entre CPI et PCE', 'Le coupon d\'une obligation à 1 an'],
+    x: 'Elle rémunère l\'incertitude sur l\'inflation, les taux et l\'offre d\'obligations sur une longue période. Quand elle remonte (déficits, inflation incertaine), les taux longs montent sans que les anticipations de taux directeurs changent.',
+  },
+];

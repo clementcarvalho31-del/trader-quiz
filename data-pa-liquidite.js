@@ -1,0 +1,110 @@
+// Liquidité & concepts institutionnels (SMC / ICT). La première réponse de « a » est la bonne.
+export default [
+  {
+    id: 'lq01', l: 2,
+    q: 'Que s\'est-il passé au point A ?',
+    chart: {
+      sym: 'GBP/USD', tf: 'H4', base: 1.25, seed: 52,
+      seq: [40, [62, 5], [52, 4], [62, 4], [54, 3], [61, 3], { o: 60.8, h: 64.5, l: 60.4, c: 60.6, pos: 'top' }, [46, 5]],
+      levels: [{ y: 62, t: 'Égaux sommets', k: 'a', p0: 1 }],
+      marks: [{ p: 6, t: 'A' }],
+    },
+    a: ['Une prise de liquidité au-dessus des égaux sommets, suivie d\'un rejet', 'Une cassure haussière qui confirme la tendance', 'Un retest de support réussi', 'Une inside bar de continuation'],
+    x: 'Deux sommets au même niveau = beaucoup de stops de vendeurs et d\'ordres d\'achat sur cassure juste au-dessus. La mèche va les chercher, puis la bougie clôture sous le niveau : ceux qui ont acheté la cassure sont piégés, et le prix repart à la baisse.',
+  },
+  {
+    id: 'lq02', l: 1,
+    q: 'Où se trouve en général la liquidité recherchée par les gros intervenants ?',
+    a: ['Au-dessus des sommets et sous les creux évidents, là où s\'accumulent les stops', 'Au milieu des bougies', 'Uniquement sur les chiffres ronds', 'Dans les gaps du week-end'],
+    x: 'Pour acheter gros sans faire flamber le prix, il faut des vendeurs en face : les stops des acheteurs (sous les creux) en fournissent. Inversement pour vendre. Les niveaux « que tout le monde voit » sont donc des aimants.',
+  },
+  {
+    id: 'lq03', l: 2,
+    q: 'Comment appelle-t-on la zone surlignée, laissée par la grande bougie haussière ?',
+    chart: {
+      sym: 'EUR/USD', tf: 'H4', seed: 61,
+      seq: [30, [39.5, 5], { o: 39.2, h: 41.5, l: 38.8, c: 41.2 }, { o: 41.3, h: 49.2, l: 41, c: 48.6 }, { o: 48.5, h: 52, l: 46, c: 51.6 }, [58, 4], [45, 4]],
+      zones: [{ y1: 41.5, y2: 46, p0: 2, k: 'a', t: 'Zone' }],
+    },
+    a: ['Un fair value gap (FVG) : les mèches des bougies 1 et 3 ne se chevauchent pas', 'Un order block baissier', 'Une zone d\'offre', 'Un gap d\'ouverture du lundi'],
+    x: 'Sur trois bougies, le plus haut de la première (41,5) reste sous le plus bas de la troisième (46) : entre les deux, le prix n\'a coté que dans un sens. Ce déséquilibre est souvent comblé en partie lors d\'un retour, comme ici, avant que le mouvement reprenne.',
+  },
+  {
+    id: 'lq04', l: 2,
+    q: 'Dans l\'approche SMC, comment appelle-t-on la zone surlignée (dernière bougie baissière avant l\'impulsion qui casse la structure) ?',
+    chart: {
+      sym: 'NZD/USD', tf: 'H4', base: 0.58, seed: 66,
+      seq: [60, [50, 4], [58, 3], [46.5, 4], { o: 46.3, h: 46.8, l: 41.5, c: 42.2, pos: 'bot' }, [70, 4, 0.15], [50, 5]],
+      levels: [{ y: 58, t: 'Sommet cassé', k: 'n', p0: 2 }],
+      zones: [{ y1: 41.5, y2: 46.8, p0: 4, k: 'd', t: 'Zone' }],
+    },
+    a: ['Un order block haussier', 'Un order block baissier', 'Un fair value gap', 'Une zone d\'offre'],
+    x: 'La dernière bougie de sens opposé avant une impulsion qui casse un sommet marque l\'endroit où les ordres ont été placés. Au retour du prix dans cette zone, on cherche des achats avec un stop sous la bougie. Plus l\'impulsion est forte (avec FVG), plus la zone compte.',
+  },
+  {
+    id: 'lq05', l: 2,
+    q: 'Une jambe haussière va de 1,0800 à 1,1000. Où se trouve la zone « discount » ?',
+    a: ['Sous 1,0900, dans la moitié basse de la jambe', 'Au-dessus de 1,0900', 'Au-dessus de 1,1000', 'Exactement à 1,1000'],
+    x: 'L\'équilibre est à 50 % (1,0900). En dessous, le prix est « bon marché » par rapport à la jambe : c\'est là qu\'on cherche des achats dans une tendance haussière. Au-dessus, c\'est le premium, où l\'on vend plutôt.',
+  },
+  {
+    id: 'lq06', l: 3,
+    q: 'Quelle zone l\'approche ICT appelle-t-elle OTE (Optimal Trade Entry) ?',
+    a: ['Le retracement entre environ 62 % et 79 % de la jambe', 'Le retracement entre 0 et 23,6 %', 'Une extension au-delà de 100 %', 'Exactement le niveau de 50 %'],
+    x: 'Une entrée profonde dans le discount (ou le premium) améliore le ratio : stop court derrière l\'origine de la jambe, objectif sur l\'extrême opposé. Le niveau 70,5 % y est souvent cité comme point central.',
+  },
+  {
+    id: 'lq07', l: 2,
+    q: 'Pourquoi des égaux sommets (equal highs) attirent-ils souvent le prix ?',
+    a: ['Ils concentrent stops de vendeurs et ordres d\'achat sur cassure : une liquidité facile à capter', 'Ils forment toujours un double sommet', 'Les courtiers y annulent les ordres', 'Ils n\'attirent jamais le prix'],
+    x: 'Un sommet « parfait » rassure les vendeurs qui y collent leur stop, et attire ceux qui veulent acheter la cassure. Résultat : une grosse poche d\'ordres juste au-dessus, souvent visitée avant un vrai mouvement.',
+  },
+  {
+    id: 'lq08', l: 1,
+    q: 'Une prise de liquidité (sweep) se reconnaît souvent à une mèche qui dépasse un niveau, puis à une clôture revenue de l\'autre côté.',
+    vf: true,
+    x: 'Vrai. La mèche montre que le prix est allé chercher les ordres au-delà du niveau ; la clôture montre que ce prix n\'a pas été accepté. Sur une unité de temps inférieure, cela ressemble souvent à une fausse cassure suivie d\'un CHoCH.',
+  },
+  {
+    id: 'lq09', l: 3,
+    q: 'Dans l\'approche SMC, qu\'appelle-t-on l\'« inducement » ?',
+    a: ['Un petit sommet ou creux évident qui attire les traders trop tôt, avant que le prix aille chercher la vraie zone', 'Un indicateur de volume', 'Une annonce économique surprise', 'Le spread du courtier'],
+    x: 'Avant d\'atteindre la zone d\'intérêt (order block, FVG), le prix forme souvent un petit pivot sur lequel les traders impatients entrent. La prise de ce pivot fournit la liquidité dont le mouvement a besoin.',
+  },
+  {
+    id: 'lq10', l: 2,
+    q: 'Que désigne un « displacement » ?',
+    a: ['Un mouvement impulsif fort, souvent avec des FVG, qui montre l\'intention des gros intervenants', 'Un écart entre deux sessions', 'Un changement de courtier', 'Un retracement lent et chevauchant'],
+    x: 'Des bougies longues, enchaînées, qui laissent des déséquilibres : le marché ne fait pas que dériver, il est poussé. Une cassure de structure avec displacement est jugée plus fiable qu\'une cassure molle.',
+  },
+  {
+    id: 'lq11', l: 3,
+    q: 'Après la mèche sous les égaux creux (point A), quel scénario est le plus logique ?',
+    chart: {
+      sym: 'USD/CHF', tf: 'H4', base: 0.88, seed: 73,
+      seq: [62, [40, 5], [52, 4], [40, 4], [48, 3], [41.5, 3], { o: 41.2, h: 42.4, l: 36.5, c: 42.1, pos: 'bot' }, [57, 5]],
+      levels: [{ y: 40, t: 'Égaux creux', k: 'a', p0: 1 }],
+      marks: [{ p: 6, t: 'A' }],
+    },
+    a: ['Chercher des achats une fois le range réintégré, avec un stop sous la mèche', 'Vendre, puisque le support a cassé', 'Acheter une fois que le prix repasse sous la mèche', 'Ne jamais trader après une mèche'],
+    x: 'La mèche a déclenché les stops sous les égaux creux, puis la bougie a clôturé au-dessus : les vendeurs de la cassure sont piégés. On achète la réintégration (idéalement confirmée par un CHoCH haussier en petite unité), stop sous l\'extrême de la mèche.',
+  },
+  {
+    id: 'lq12', l: 2,
+    q: 'Les stops posés pile sur un sommet évident sont souvent touchés par les prises de liquidité. Où placer le sien ?',
+    a: ['Là où l\'idée est vraiment invalidée, avec une marge, plutôt qu\'au pip près sur le niveau évident', 'Exactement sur le sommet', 'Nulle part', 'Au milieu de la zone d\'entrée'],
+    x: 'Le stop doit protéger d\'une idée fausse, pas d\'une simple mèche. Une marge au-delà de la zone (ou un stop derrière une structure plus solide), avec une taille de position réduite en conséquence, limite les sorties sur du bruit.',
+  },
+  {
+    id: 'lq13', l: 3,
+    q: 'Pourquoi le plus haut et le plus bas de la semaine précédente sont-ils souvent visés ?',
+    a: ['Ces niveaux suivis par tous concentrent beaucoup de stops et d\'ordres', 'Les banques centrales les fixent', 'Ils correspondent toujours à des niveaux de Fibonacci', 'Ils sont publiés par la CFTC'],
+    x: 'Ce sont des repères universels. Une semaine qui vient prendre le plus haut de la précédente puis clôture en dessous laisse souvent un signal de retournement ; une clôture au-delà montre au contraire l\'acceptation du nouveau prix.',
+  },
+  {
+    id: 'lq14', l: 2,
+    q: 'Un fair value gap baissier se forme quand…',
+    a: ['Le plus bas de la bougie 1 reste au-dessus du plus haut de la bougie 3', 'Le plus haut de la bougie 1 reste sous le plus bas de la bougie 3', 'Trois bougies baissières se suivent', 'Une bougie ouvre en gap le lundi'],
+    x: 'Pendant la grande bougie baissière du milieu, le prix n\'a coté que vers le bas : entre le bas de la bougie 1 et le haut de la bougie 3, il reste un vide. Le prix y remonte souvent avant de reprendre la baisse.',
+  },
+];

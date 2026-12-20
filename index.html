@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trader Quiz — Macro & Price Action</title>
+  <meta name="description" content="Quiz pour traders : macro, banques centrales, swing trading et price action.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#04080c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trader Quiz">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script>window.TQ_OFFLINE = true;</script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view">Aller au contenu</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="#/" aria-label="Trader Quiz, accueil">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5v22M22 4v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7" y="11" width="6" height="10" rx="1.5" fill="currentColor"/><rect x="19" y="8" width="6" height="11" rx="1.5" fill="var(--red)"/></svg>
+        <span><b>Trader Quiz</b><small>Macro · Price action</small></span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale" hidden>
+        <a href="#/" data-nav="home">Accueil</a>
+        <a href="#/quiz" data-nav="quiz">Quiz</a>
+        <a href="#/revision" data-nav="revision">Révision<i class="pill" id="due-count" hidden></i></a>
+        <a href="#/sessions" data-nav="sessions">Sessions</a>
+        <a href="#/profil" data-nav="profil">Profil</a>
+        <a href="#/glossaire" data-nav="glossaire">Glossaire</a>
+      </nav>
+      <a class="me-chip" id="me-chip" href="#/compte" data-nav="compte" hidden></a>
+    </div>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <footer class="foot">
+    <p>Trader Quiz · site local d'entraînement. Contenu pédagogique, pas un conseil en investissement.</p>
+  </footer>
+  <noscript><p class="noscript">Ce site a besoin de JavaScript.</p></noscript>
+</body>
+</html>

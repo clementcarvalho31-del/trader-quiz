@@ -1,0 +1,111 @@
+// Devises & flux. La première réponse de « a » est la bonne.
+export default [
+  {
+    id: 'fx01', l: 1,
+    q: 'EUR/USD cote 1,1000. Que signifie ce cours ?',
+    a: ['1 euro vaut 1,10 dollar : l\'euro est la devise de base', '1 dollar vaut 1,10 euro', 'L\'euro a monté de 10 %', 'Le dollar est la devise de base'],
+    x: 'Dans une paire, la première devise est la devise de base, la seconde la devise de cotation. Le cours indique combien d\'unités de la seconde il faut pour une unité de la première.',
+  },
+  {
+    id: 'fx02', l: 1,
+    q: 'EUR/GBP monte. Que se passe-t-il ?',
+    a: ['L\'euro se renforce face à la livre', 'La livre se renforce face à l\'euro', 'Le dollar baisse', 'Les deux devises montent face au dollar du même montant'],
+    x: 'Une paire monte quand la devise de base s\'apprécie face à la devise de cotation (ou quand celle-ci se déprécie). Ici, il faut plus de livres pour un euro.',
+  },
+  {
+    id: 'fx03', l: 1,
+    q: 'Quelles devises sont traditionnellement considérées comme des valeurs refuges ?',
+    a: ['Le yen, le franc suisse et le dollar américain', 'Le dollar australien et le dollar néo-zélandais', 'La livre et le dollar canadien', 'Le peso mexicain et le rand sud-africain'],
+    x: 'En période de stress, les capitaux se replient vers ces devises (et vers l\'or et les obligations d\'État américaines). AUD, NZD et les devises émergentes sont au contraire des devises « de risque ».',
+  },
+  {
+    id: 'fx04', l: 2,
+    q: 'Qu\'est-ce qu\'un carry trade ?',
+    a: ['Emprunter dans une devise à taux bas pour placer dans une devise à taux élevé', 'Acheter une devise juste avant une annonce', 'Ne trader que la nuit', 'Couvrir une position avec des options'],
+    x: 'Le gain vient du différentiel de taux (le swap), plus l\'éventuelle hausse de la devise à haut rendement. Le risque : en cas de panique, tout le monde déboucle en même temps, et la devise de financement (souvent le yen) flambe.',
+  },
+  {
+    id: 'fx05', l: 2,
+    q: 'Début août 2024, un débouclage massif de carry trades a secoué les marchés. Quelle devise s\'est fortement appréciée ?',
+    a: ['Le yen japonais', 'Le peso mexicain', 'Le dollar australien', 'La livre turque'],
+    x: 'Après une hausse de taux de la BoJ (31 juillet) et un rapport sur l\'emploi américain décevant (2 août), USD/JPY est passé d\'environ 162 début juillet à près de 142 le 5 août, jour où le Nikkei a chuté de plus de 12 %. Les positions financées en yen ont été soldées en catastrophe.',
+  },
+  {
+    id: 'fx06', l: 1,
+    q: 'Quelle devise est surtout liée au prix du pétrole ?',
+    a: ['Le dollar canadien (CAD)', 'Le dollar néo-zélandais (NZD)', 'Le dollar de Hong Kong (HKD)', 'Le dollar de Singapour (SGD)'],
+    x: 'Le Canada est un grand exportateur de pétrole, principalement vers les États-Unis. La couronne norvégienne (NOK) est aussi sensible au pétrole ; le NZD l\'est surtout aux produits laitiers.',
+  },
+  {
+    id: 'fx07', l: 2,
+    q: 'Le pétrole s\'envole. Effet typique sur USD/CAD ?',
+    a: ['USD/CAD baisse : le dollar canadien se renforce', 'USD/CAD monte', 'Aucun effet', 'USD/CAD se fige'],
+    x: 'Un pétrole plus cher améliore les termes de l\'échange du Canada et attire des flux vers le CAD. Le CAD étant la devise de cotation de USD/CAD, sa hausse fait baisser la paire. La relation n\'est pas mécanique : les écarts de taux BoC-Fed comptent aussi.',
+  },
+  {
+    id: 'fx08', l: 2,
+    q: 'Le dollar australien est souvent vu comme un baromètre de…',
+    a: ['La croissance mondiale, et chinoise en particulier, via les matières premières', 'L\'inflation européenne', 'Le prix du cacao', 'La politique de la BCE'],
+    x: 'L\'Australie exporte massivement minerai de fer, charbon et gaz, en grande partie vers la Chine. L\'AUD monte avec l\'appétit pour le risque et les bonnes nouvelles chinoises ; AUD/JPY sert souvent d\'indicateur de sentiment.',
+  },
+  {
+    id: 'fx09', l: 2,
+    q: 'Quelle devise pèse le plus dans l\'indice dollar (DXY) ?',
+    a: ['L\'euro, environ 58 %', 'Le yen, environ 40 %', 'La livre, environ 30 %', 'Le yuan, environ 25 %'],
+    x: 'Pondérations : euro 57,6 %, yen 13,6 %, livre 11,9 %, dollar canadien 9,1 %, couronne suédoise 4,2 %, franc suisse 3,6 %. Le DXY est donc presque un « anti EUR/USD ».',
+  },
+  {
+    id: 'fx10', l: 3,
+    q: 'Laquelle de ces devises ne fait PAS partie du DXY ?',
+    a: ['Le dollar australien', 'La couronne suédoise', 'Le franc suisse', 'Le dollar canadien'],
+    x: 'Le panier du DXY date de 1973 et n\'a été modifié qu\'une fois, quand l\'euro a remplacé ses anciennes monnaies en 1999. Il ne contient ni AUD, ni NZD, ni yuan, ni devise émergente.',
+  },
+  {
+    id: 'fx11', l: 2,
+    q: 'Selon la théorie du « dollar smile », quand le dollar se renforce-t-il ?',
+    a: ['En cas de crise mondiale, et en cas de nette surperformance américaine', 'Uniquement quand la Fed baisse ses taux', 'Quand la croissance mondiale est forte et synchronisée', 'Jamais en période de crise'],
+    x: 'Théorie de l\'économiste Stephen Jen. À gauche du « sourire » : la fuite vers la sécurité. À droite : une économie américaine qui croît plus vite que les autres. Au milieu, quand le monde croît ensemble, le dollar a tendance à baisser.',
+  },
+  {
+    id: 'fx12', l: 1,
+    q: 'Sur EUR/JPY, un pip correspond à…',
+    a: ['La deuxième décimale (0,01)', 'La quatrième décimale (0,0001)', 'L\'unité (1)', 'La troisième décimale (0,001)'],
+    x: 'Sur les paires cotées en yen, le pip est 0,01 ; sur la plupart des autres paires, 0,0001. Beaucoup de plateformes affichent une décimale de plus (le pipette).',
+  },
+  {
+    id: 'fx13', l: 2,
+    q: 'Pourquoi le yen se renforce-t-il souvent quand les marchés paniquent ?',
+    a: ['Les investisseurs japonais rapatrient des capitaux et les carry trades financés en yen sont soldés', 'La BoJ monte ses taux à chaque crise', 'Le Japon exporte du pétrole', 'Le yen est adossé à l\'or'],
+    x: 'Le Japon détient d\'énormes avoirs à l\'étranger. En crise, une partie revient au pays, et ceux qui avaient emprunté en yen pour acheter des actifs risqués doivent racheter du yen pour rembourser.',
+  },
+  {
+    id: 'fx14', l: 3,
+    q: 'Pourquoi le franc suisse reste-t-il une valeur refuge malgré des taux très bas ?',
+    a: ['Stabilité politique, excédent courant élevé et solide position financière extérieure', 'La BNS garantit un cours fixe', 'La Suisse est membre de la zone euro', 'Le franc rapporte plus que le dollar'],
+    x: 'La Suisse cumule les excédents et la confiance dans ses institutions. La BNS intervient parfois pour freiner l\'appréciation du franc, qui pèse sur ses exportateurs.',
+  },
+  {
+    id: 'fx15', l: 2,
+    q: 'Tu achètes une devise à taux élevé contre une devise à taux bas. Ton swap quotidien est en général…',
+    a: ['Positif : tu perçois une partie du différentiel de taux', 'Négatif dans tous les cas', 'Nul', 'Payé uniquement le week-end'],
+    x: 'Tu es rémunéré au taux de la devise achetée et tu paies celui de la devise vendue, moins la marge du courtier. En swing, sur des semaines, le swap peut peser dans le résultat, dans un sens comme dans l\'autre.',
+  },
+  {
+    id: 'fx16', l: 2,
+    q: 'En forex, pourquoi le swap est-il en général triplé le mercredi soir ?',
+    a: ['Avec le règlement à J+2, la position du mercredi couvre aussi le week-end', 'Les banques sont fermées le jeudi', 'C\'est une pénalité imposée par les courtiers', 'Les annonces américaines tombent le mercredi'],
+    x: 'Une position au comptant se règle deux jours ouvrés plus tard. Celle reportée du mercredi au jeudi passe d\'une date de valeur vendredi à lundi : trois jours d\'intérêts d\'un coup.',
+  },
+  {
+    id: 'fx17', l: 3,
+    q: 'À quoi sert surtout la parité de pouvoir d\'achat (PPA) en trading de devises ?',
+    a: ['De repère de valorisation de long terme, pas de signal à court terme', 'À prévoir le cours du lendemain', 'À calculer le swap', 'À connaître le spread du courtier'],
+    x: 'La PPA dit vers quel niveau un taux de change devrait converger à très long terme (l\'indice Big Mac en est une version ludique). Une devise peut rester sur- ou sous-évaluée pendant des années.',
+  },
+  {
+    id: 'fx18', l: 3,
+    q: 'Un pays affiche un large déficit de sa balance courante. Que cela implique-t-il pour sa devise ?',
+    a: ['Elle dépend des capitaux étrangers et peut être fragile quand l\'appétit pour le risque baisse', 'Elle s\'apprécie forcément', 'Rien : la balance courante n\'a aucun effet', 'Elle devient une valeur refuge'],
+    x: 'Un déficit courant doit être financé par des entrées de capitaux. Tant que les investisseurs suivent, la devise tient ; quand ils se retirent (risk-off, crise de confiance), elle est parmi les premières à chuter.',
+  },
+];

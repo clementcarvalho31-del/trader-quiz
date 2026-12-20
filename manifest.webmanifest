@@ -1,0 +1,29 @@
+{
+  "name": "Trader Quiz",
+  "short_name": "Trader Quiz",
+  "description": "Quiz pour traders : macro, banques centrales, swing trading et price action.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04080c",
+  "theme_color": "#04080c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

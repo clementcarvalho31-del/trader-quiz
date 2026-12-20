@@ -1,0 +1,115 @@
+// Supports, résistances & zones. La première réponse est la bonne, sauf si « k » indique son index.
+export default [
+  {
+    id: 'zo01', l: 1,
+    q: 'Que se passe-t-il au point A ?',
+    chart: {
+      sym: 'EUR/USD', tf: 'H4', seed: 41,
+      seq: [35, 60, [47, 4], 60.5, [50, 4], [74, 6, 0.3], [61, 4], [70, 3]],
+      levels: [{ y: 60.4, t: 'Ancienne résistance', k: 'n', p0: 1 }],
+      marks: [{ p: 6, t: 'A' }],
+    },
+    a: ['L\'ancienne résistance est retestée et tient comme support (polarité)', 'Un support casse à la baisse', 'Une fausse cassure de la résistance', 'Un sommet plus bas qui confirme une tendance baissière'],
+    x: 'La résistance a été cassée en clôture, puis le prix est revenu la tester par le dessus et a rebondi : les vendeurs d\'hier sont devenus des acheteurs (ou ont couvert leurs ventes). C\'est le principe de **polarité**, et le « cassure puis retest » est une entrée classique.',
+  },
+  {
+    id: 'zo02', l: 1,
+    q: 'Pourquoi tracer des zones plutôt que des lignes au pip près ?',
+    a: ['Les ordres se répartissent sur une plage de prix, et les mèches dépassent souvent légèrement les niveaux', 'Les plateformes ne permettent pas de tracer des lignes', 'Pour obtenir plus de signaux', 'Les zones ne servent que sur les petites unités de temps'],
+    x: 'Un niveau n\'est pas un mur : c\'est une région où acheteurs et vendeurs se sont affrontés. Une zone (corps et mèches) évite de conclure à une cassure à chaque mèche de quelques pips, et aide à placer le stop au bon endroit.',
+  },
+  {
+    id: 'zo03', l: 2,
+    q: 'Comment appelle-t-on la zone surlignée, d\'où est partie la forte hausse ?',
+    chart: {
+      sym: 'GBP/USD', tf: 'H4', base: 1.25, seed: 7,
+      seq: [72, [45, 5], { base: 4, at: 44, amp: 1.8 }, [74, 4, 0.2], [53, 6]],
+      zones: [{ y1: 42, y2: 46, p0: 1, k: 'd', t: 'Zone' }],
+    },
+    a: ['Une zone de demande (drop-base-rally)', 'Une zone d\'offre (rally-base-drop)', 'Un gap d\'épuisement', 'Une ligne de tendance'],
+    x: 'Baisse, petite consolidation (la « base »), puis départ violent à la hausse : des ordres d\'achat importants ont été exécutés dans la base. Quand le prix y revient, une partie des ordres restants peut provoquer une nouvelle réaction haussière.',
+  },
+  {
+    id: 'zo04', l: 2,
+    q: 'Quelle zone de demande est en général considérée comme la plus fiable ?',
+    a: ['Une zone fraîche, jamais retestée, d\'où le prix est parti violemment', 'Une zone déjà touchée cinq fois', 'Une zone au milieu d\'un range', 'Une zone formée uniquement pendant la session asiatique'],
+    x: 'La force du départ montre l\'ampleur du déséquilibre, et une zone fraîche contient encore des ordres non exécutés. Chaque retour dans la zone en consomme une partie.',
+  },
+  {
+    id: 'zo05', l: 2,
+    q: 'Le prix remonte vers la zone d\'où est partie la chute. Quel scénario un trader d\'offre et demande anticipe-t-il ?',
+    chart: {
+      sym: 'USD/CAD', tf: 'H4', base: 1.36, seed: 12,
+      seq: [30, [56, 5], { base: 4, at: 57, amp: 1.6 }, [28, 4, 0.2], [50, 6]],
+      zones: [{ y1: 55.2, y2: 58.8, p0: 1, k: 's', t: 'Offre' }],
+    },
+    a: ['Une réaction baissière dans la zone d\'offre', 'Une cassure haussière certaine', 'Rien : les zones ne servent qu\'en tendance haussière', 'Un gap haussier à l\'ouverture'],
+    x: 'Hausse, base, puis chute violente (rally-base-drop) : la zone d\'offre a concentré des ventes importantes. Au retour du prix, on guette un rejet (mèche, englobante baissière, CHoCH sur une petite unité) pour vendre, avec un stop au-dessus de la zone.',
+  },
+  {
+    id: 'zo06', l: 1,
+    q: 'Pourquoi les chiffres ronds (1,1000 ; 150,00) servent-ils souvent de support ou de résistance ?',
+    a: ['Beaucoup d\'ordres (entrées, stops, options) s\'y concentrent', 'Les courtiers bloquent les prix à ces niveaux', 'Les banques centrales les défendent toujours', 'Ils correspondent toujours à une moyenne mobile'],
+    x: 'Les humains placent naturellement leurs ordres sur des chiffres ronds, et beaucoup d\'options ont des prix d\'exercice à ces niveaux. On parle de niveaux psychologiques.',
+  },
+  {
+    id: 'zo07', l: 2,
+    q: 'Que se passe-t-il au point A ?',
+    chart: {
+      sym: 'AUD/USD', tf: 'H4', base: 0.64, seed: 23,
+      seq: [40, 64, [50, 5], 64.2, [52, 4], [61.5, 3], { o: 61.4, h: 67.5, l: 60.8, c: 61, pos: 'top' }, [47, 5]],
+      levels: [{ y: 64.3, t: 'Résistance', k: 'r', p0: 1 }],
+      marks: [{ p: 6, t: 'A' }],
+    },
+    a: ['Une fausse cassure : le prix dépasse la résistance puis clôture dessous', 'Une cassure haussière confirmée', 'Un retest de support réussi', 'Un nouveau creux plus bas'],
+    x: 'La mèche passe au-dessus de la résistance, déclenche les achats de cassure et les stops des vendeurs, puis la bougie clôture sous le niveau : les acheteurs sont piégés. Une fausse cassure suivie d\'une clôture dans le range est souvent un signal de vente vers l\'autre borne.',
+  },
+  {
+    id: 'zo08', l: 2,
+    q: 'Le prix casse une résistance majeure en clôture journalière. Quelle entrée privilégie un trader prudent ?',
+    a: ['Attendre un retour sur l\'ancienne résistance devenue support pour acheter', 'Vendre la cassure', 'Acheter n\'importe où, puisque la tendance est lancée', 'Attendre que le prix repasse sous la résistance pour acheter'],
+    x: 'Acheter la cassure en plein élan oblige à un stop large et expose aux fausses cassures. Le retest offre un meilleur prix, un stop plus court (sous la zone) et une confirmation que le niveau a bien changé de rôle. Contrepartie : le retest n\'arrive pas toujours.',
+  },
+  {
+    id: 'zo09', l: 2,
+    q: 'Plus un niveau est testé souvent, plus il devient solide.',
+    vf: false,
+    x: 'Faux, ou du moins pas toujours : chaque test consomme des ordres présents sur la zone. Des rebonds de plus en plus faibles sur un même niveau annoncent souvent sa cassure.',
+  },
+  {
+    id: 'zo10', l: 1,
+    q: 'Quels niveaux un swing trader repère-t-il en priorité ?',
+    a: ['Les sommets et creux marquants en hebdomadaire et journalier, et les zones d\'où sont partis de forts mouvements', 'Les niveaux de la dernière minute', 'Le prix d\'ouverture de chaque heure', 'Uniquement les moyennes mobiles'],
+    x: 'En swing, ce sont les niveaux des grandes unités de temps qui encadrent les mouvements de plusieurs jours. Les petites unités servent ensuite à affiner l\'entrée sur ces zones.',
+  },
+  {
+    id: 'zo11', l: 1,
+    q: 'Où placer le stop d\'un achat pris dans une zone de demande ?',
+    a: ['Juste sous la zone, au-delà de son extrémité basse', 'Au milieu de la zone', 'Au-dessus de la zone', 'À 1 pip sous le prix d\'entrée'],
+    x: 'Si le prix traverse toute la zone, l\'idée est fausse : la demande n\'a pas tenu. Le stop se place donc sous l\'extrémité de la zone, avec une petite marge pour le spread et les mèches.',
+  },
+  {
+    id: 'zo12', l: 3,
+    q: 'Qu\'est-ce qu\'une zone « rally-base-rally » ?',
+    a: ['Une zone de demande de continuation : une pause entre deux hausses', 'Une zone de retournement baissier', 'Une zone d\'offre', 'Un double sommet'],
+    x: 'Hausse, base, nouvelle hausse : les acheteurs ont fait une pause puis remis une couche. En tendance haussière, ces zones servent de points d\'appui pour acheter les replis. Équivalent baissier : drop-base-drop.',
+  },
+  {
+    id: 'zo13', l: 2,
+    q: 'Le prix revient au bas du range (point A). Quel est l\'objectif logique d\'un achat pris ici ?',
+    chart: {
+      sym: 'EUR/GBP', tf: 'H4', base: 0.85, step: 0.0005, seed: 19, noise: 0.6,
+      seq: [60, [70.5, 4], [51, 5], [70, 5], [51.5, 5], [69.5, 5], [51.2, 5]],
+      levels: [{ y: 70.6, t: 'Résistance', k: 'r' }, { y: 51, t: 'Support', k: 's' }],
+      marks: [{ p: 6, t: 'A' }],
+    },
+    a: ['Le haut du range, juste sous la résistance', 'Le milieu du range seulement', '10 pips au-dessus de l\'entrée', 'Deux fois la hauteur du range au-dessus'],
+    x: 'Dans un range, la borne opposée est l\'objectif naturel : c\'est là que les vendeurs ont réagi à chaque fois. Viser un peu en dessous de la résistance augmente les chances d\'être servi. Le stop se place sous le support.',
+  },
+  {
+    id: 'zo14', l: 2,
+    q: 'Le prix ouvre en gap sous un support important et ne revient pas au-dessus. Comment lire ce niveau ensuite ?',
+    a: ['Comme une résistance potentielle si le prix y revient', 'Comme un support toujours valide', 'Comme un niveau sans importance', 'Comme un signal d\'achat immédiat'],
+    x: 'Un support cassé change de rôle : ceux qui avaient acheté dessus sont maintenant perdants et vendront volontiers à leur prix d\'entrée. C\'est la polarité, dans le sens baissier.',
+  },
+];

@@ -1,0 +1,132 @@
+// Chandeliers & figures chartistes. La première réponse de « a » est la bonne.
+export default [
+  {
+    id: 'bg01', l: 1,
+    q: 'Quelle bougie se forme sur le support (bougie encadrée) ?',
+    chart: {
+      sym: 'EUR/USD', tf: 'D1', seed: 4,
+      seq: [76, [50, 5], [64, 4], [52.5, 4], { o: 52.6, h: 53.6, l: 47.5, c: 53.2, pos: 'bot' }, [62, 4]],
+      levels: [{ y: 50, t: 'Support', k: 's', p0: 1 }],
+      hl: [{ p: 4 }],
+    },
+    a: ['Une pin bar haussière (marteau) : les prix bas ont été rejetés', 'Une englobante baissière', 'Une inside bar', 'Une étoile filante'],
+    x: 'Longue mèche basse, petit corps en haut de la bougie : les vendeurs ont poussé sous le support, puis les acheteurs ont tout repris avant la clôture. Sur un niveau clé, c\'est un signal de rejet ; le stop se place en général sous la mèche.',
+  },
+  {
+    id: 'bg02', l: 1,
+    q: 'Quelle figure se forme sous la résistance (bougies encadrées) ?',
+    chart: {
+      sym: 'GBP/USD', tf: 'D1', base: 1.25, seed: 16,
+      seq: [30, [63, 5], [48, 4], [61.5, 5], { o: 61.2, h: 63.2, l: 60.9, c: 62.8, pos: 'top' }, { o: 63, h: 63.6, l: 57.8, c: 58.2, pos: 'top' }, [50, 4]],
+      levels: [{ y: 63.2, t: 'Résistance', k: 'r', p0: 1 }],
+      hl: [{ p: 5, n: 2 }],
+    },
+    a: ['Une englobante baissière', 'Une englobante haussière', 'Un marteau', 'Un doji'],
+    x: 'La bougie rouge ouvre au-dessus de la clôture de la verte et clôture sous son ouverture : son corps avale entièrement celui de la veille. Les vendeurs ont pris le contrôle, et sur une résistance c\'est un signal de retournement apprécié.',
+  },
+  {
+    id: 'bg03', l: 2,
+    q: 'Comment appelle-t-on la dernière bougie, entièrement contenue dans la précédente ?',
+    chart: {
+      sym: 'USD/JPY', tf: 'D1', base: 145, step: 0.1, dp: 2, seed: 27,
+      seq: [30, [52, 5], [45, 3], [56, 3], { o: 55, h: 63, l: 54.5, c: 62.5, pos: 'top' }, { o: 62.2, h: 62.8, l: 58.5, c: 59.5, pos: 'top' }],
+      hl: [{ p: 5, n: 2 }],
+    },
+    a: ['Une inside bar', 'Une outside bar', 'Une pin bar', 'Une englobante haussière'],
+    x: 'Son plus haut et son plus bas restent dans l\'étendue de la bougie précédente (la « mother bar ») : le marché se comprime. On joue souvent la sortie de la mother bar dans le sens de la tendance, avec un stop de l\'autre côté.',
+  },
+  {
+    id: 'bg04', l: 1,
+    q: 'Que traduit un doji ?',
+    a: ['L\'indécision : l\'ouverture et la clôture sont presque au même niveau', 'Une forte pression acheteuse', 'Une forte pression vendeuse', 'Un gap d\'ouverture'],
+    x: 'Acheteurs et vendeurs se sont neutralisés sur la période. Après une longue tendance et sur un niveau clé, un doji peut annoncer un essoufflement ; seul, au milieu d\'un range, il ne dit pas grand-chose.',
+  },
+  {
+    id: 'bg05', l: 2,
+    q: 'Un marteau et un pendu (hanging man) ont la même forme. Qu\'est-ce qui les distingue ?',
+    a: ['Le contexte : le marteau apparaît après une baisse, le pendu après une hausse', 'Uniquement la couleur du corps', 'La taille de la mèche haute', 'Le jour de la semaine où ils se forment'],
+    x: 'Même silhouette (petit corps, longue mèche basse), mais lecture opposée. Le marteau, en bas de mouvement, signale un rejet des prix bas. Le pendu, en haut d\'une hausse, montre que les vendeurs ont pu enfoncer le prix : un avertissement à confirmer.',
+  },
+  {
+    id: 'bg06', l: 2,
+    q: 'Quelle figure se dessine sur ce graphique ?',
+    chart: {
+      sym: 'EUR/JPY', tf: 'D1', base: 160, step: 0.1, dp: 2, seed: 33,
+      seq: [30, [55, 5], [46, 4], [66, 5], [46.5, 5], [56, 4], [39, 5]],
+      lines: [{ a: 2, b: 4 }],
+    },
+    a: ['Une épaule-tête-épaule, confirmée par la cassure de la ligne de cou', 'Un double creux', 'Un drapeau haussier', 'Un triangle ascendant'],
+    x: 'Trois sommets, celui du milieu (la tête) plus haut que les deux autres (les épaules), et une ligne de cou reliant les deux creux. La figure de retournement n\'est validée qu\'à la clôture sous la ligne de cou ; un retest de celle-ci par en dessous offre souvent une entrée.',
+  },
+  {
+    id: 'bg07', l: 2,
+    q: 'Épaule-tête-épaule : la tête culmine à 1,1200 et la ligne de cou est à 1,1000. Quel est l\'objectif classique après la cassure ?',
+    a: ['1,0800', '1,0900', '1,1000', '1,0600'],
+    x: 'On reporte la hauteur de la tête jusqu\'à la ligne de cou (200 pips) sous le point de cassure : 1,1000 − 0,0200 = 1,0800. C\'est un repère, pas une garantie ; beaucoup sécurisent une partie avant.',
+  },
+  {
+    id: 'bg08', l: 2,
+    q: 'À quel moment ce double sommet est-il confirmé ?',
+    chart: {
+      sym: 'AUD/USD', tf: 'D1', base: 0.64, seed: 38,
+      seq: [30, [62, 5], [48, 4], [62.2, 4], [42, 5]],
+      levels: [{ y: 48, t: 'Ligne de cou', k: 'n', p0: 2 }],
+      marks: [{ p: 1, t: 'A' }, { p: 3, t: 'B' }],
+    },
+    a: ['Quand le prix clôture sous le creux situé entre les deux sommets', 'Dès que le second sommet (B) se forme', 'Quand le prix dépasse les deux sommets', 'Il n\'a pas besoin de confirmation'],
+    x: 'Deux échecs au même niveau (A et B) ne suffisent pas : tant que le creux intermédiaire tient, ce n\'est qu\'un range. La clôture sous ce creux (la ligne de cou) fait passer la structure en sommets et creux plus bas.',
+  },
+  {
+    id: 'bg09', l: 2,
+    q: 'Après une forte hausse, le prix consolide en léger repli entre deux lignes parallèles. Quelle figure ?',
+    chart: {
+      sym: 'XAU/USD', tf: 'H4', base: 2600, step: 1, dp: 1, seed: 44,
+      seq: [20, [60, 4, 0.15], [53, 3], [58, 3], [51, 3], [55.5, 2]],
+      lines: [{ a: 1, b: 3 }, { a: 2, b: 4 }],
+    },
+    a: ['Un drapeau haussier, figure de continuation', 'Une épaule-tête-épaule', 'Un double sommet, figure de retournement', 'Un triangle descendant'],
+    x: 'Le « mât » est l\'impulsion verticale ; le « drapeau » est la petite correction ordonnée contre elle. Les acheteurs reprennent leur souffle : la sortie par le haut du canal relance souvent le mouvement.',
+  },
+  {
+    id: 'bg10', l: 3,
+    q: 'Quel est l\'objectif classique d\'un drapeau haussier ?',
+    a: ['La hauteur du mât, reportée depuis la sortie du drapeau', 'Le plus bas du drapeau', 'Deux fois la largeur du drapeau', 'Il n\'y a pas d\'objectif'],
+    x: 'C\'est le principe du « measured move » : la seconde jambe tend à reproduire la première. Ce repère se combine avec les niveaux de l\'unité supérieure pour fixer un objectif réaliste.',
+  },
+  {
+    id: 'bg11', l: 2,
+    q: 'Que montre un triangle ascendant ?',
+    a: ['Une résistance horizontale et des creux de plus en plus hauts : les acheteurs pressent la résistance', 'Des sommets de plus en plus bas au-dessus d\'un support plat', 'Un retournement baissier certain', 'L\'absence totale d\'acheteurs'],
+    x: 'Les vendeurs défendent un niveau fixe tandis que les acheteurs reviennent de plus en plus tôt. La pression monte et la cassure par le haut est le scénario le plus fréquent, à confirmer en clôture.',
+  },
+  {
+    id: 'bg12', l: 1,
+    q: 'Pourquoi attendre la clôture d\'une bougie avant de valider un signal ?',
+    a: ['Une bougie peut changer complètement de forme avant de clôturer', 'Les courtiers interdisent de trader avant', 'Pour payer moins de spread', 'Ça n\'a aucune importance'],
+    x: 'Une belle pin bar à mi-séance peut finir en grosse bougie pleine dans l\'autre sens. En swing, on raisonne sur des bougies H4 ou journalières clôturées.',
+  },
+  {
+    id: 'bg13', l: 2,
+    q: 'Une pin bar haussière apparaît loin de tout niveau, en pleine tendance baissière. Que vaut ce signal ?',
+    a: ['Peu de chose : sans contexte (niveau, structure), le signal est faible', 'C\'est un signal d\'achat fort', 'C\'est un signal de vente fort', 'Il annule la tendance baissière'],
+    x: 'Une figure de bougie n\'a de valeur que dans son contexte : sur une zone clé, idéalement dans le sens de la tendance de fond. Au milieu de nulle part, c\'est surtout du bruit.',
+  },
+  {
+    id: 'bg14', l: 3,
+    q: 'Une pin bar haussière journalière, vue en H1, ressemble souvent à…',
+    a: ['Une forte baisse suivie d\'un rebond en V qui efface tout', 'Une suite de dojis', 'Un range parfaitement plat', 'Une hausse régulière toute la journée'],
+    x: 'Une bougie résume un parcours. La mèche basse de la journalière, c\'est la baisse puis le rebond des bougies H1. Descendre d\'unité de temps permet de voir comment le rejet s\'est construit et d\'affiner l\'entrée.',
+  },
+  {
+    id: 'bg15', l: 2,
+    q: 'De quoi se compose une étoile du matin (morning star) ?',
+    a: ['Une grande bougie baissière, une petite bougie d\'indécision, puis une grande bougie haussière', 'Trois bougies haussières de même taille', 'Une seule bougie à longue mèche haute', 'Deux dojis consécutifs'],
+    x: 'Figure de retournement haussier sur trois bougies : la pression vendeuse s\'essouffle (petite bougie), puis les acheteurs reprennent la main en clôturant loin dans le corps de la première bougie. L\'étoile du soir est son équivalent baissier.',
+  },
+  {
+    id: 'bg16', l: 1,
+    q: 'Une grande bougie haussière sans mèches (marubozu) indique…',
+    a: ['Un contrôle total des acheteurs de l\'ouverture à la clôture', 'De l\'indécision', 'Un retournement baissier', 'Un marché fermé'],
+    x: 'Ouverture au plus bas, clôture au plus haut : aucun retour en arrière. Ce type de bougie apparaît dans les impulsions fortes et laisse souvent derrière lui des zones de demande.',
+  },
+];
